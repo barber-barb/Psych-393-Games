@@ -1,0 +1,226 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>PSYCH 393 Games</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap">
+<style>
+/* layout: one centered column, three game tabs under a title bar; palette borrowed from the trifold (plum, coral, marigold) */
+:root{--bg:#2b1646;--panel:#3b2160;--ink:#fff6ec;--soft:#cfc0e8;--line:#5b3d86;--coral:#ee5a3c;--gold:#ffc857;--on:#2b1646;--tile:#4a2d75;--yel:#ffc857;--grn:#86d3a0;--blu:#7fb4ff;--pur:#bda0ff;
+--font:"Poppins","Segoe UI",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font);padding-block:18px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:480px;margin:0 auto}
+h1{font:800 clamp(1.7rem,8vw,2.3rem)/1.05 var(--font);margin:0 0 4px;text-transform:uppercase}
+h1 span{color:var(--coral)}
+p{margin:0}
+.sub{color:var(--soft);font-size:.9rem;margin-bottom:14px}
+[role=tablist]{display:flex;gap:6px;margin-bottom:14px}
+[role=tab]{flex:1;font:600 .85rem var(--font);padding:10px 4px;border:2px solid var(--line);background:transparent;color:var(--soft);cursor:pointer;text-transform:uppercase;letter-spacing:.04em}
+[role=tab][aria-selected=true]{background:var(--coral);border-color:var(--coral);color:var(--on)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.how{background:var(--panel);border-left:6px solid var(--gold);padding:10px 14px;font-size:.88rem;margin-bottom:12px}
+.how b{color:var(--gold)}
+.msg{min-height:1.6em;margin:8px 0;font-weight:600;font-size:.92rem;text-align:center}
+.row{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap;justify-content:center}
+.btn{font:600 .88rem var(--font);padding:10px 16px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.go{background:var(--gold);border-color:var(--gold);color:var(--on)}
+.btn:disabled{opacity:.4;cursor:default}
+.result{background:var(--panel);border:2px solid var(--gold);padding:12px 14px;font-size:.9rem;margin-top:10px}
+.result b{color:var(--gold)}
+/* wordle */
+.wg{display:grid;gap:6px;width:min(100%,320px);margin:0 auto 12px}
+.wr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.wt{aspect-ratio:1;display:grid;place-items:center;font:800 1.7rem var(--font);border:2px solid var(--line);background:transparent;text-transform:uppercase}
+.wt.f{border-color:var(--soft)}
+.wt.c{background:var(--coral);border-color:var(--coral);color:var(--on)}
+.wt.p{background:var(--gold);border-color:var(--gold);color:var(--on)}
+.wt.a{background:var(--tile);border-color:var(--tile);color:var(--soft)}
+.kb{display:grid;gap:6px}
+.kr{display:flex;gap:4px;justify-content:center}
+.k{flex:1;max-width:36px;min-width:0;height:46px;font:600 .8rem var(--font);border:0;background:var(--line);color:var(--ink);cursor:pointer;padding:0}
+.k.wide{max-width:56px;font-size:.68rem}
+.k.c{background:var(--coral);color:var(--on)}.k.p{background:var(--gold);color:var(--on)}.k.a{background:var(--tile);color:var(--soft)}
+.legend{display:flex;gap:12px;justify-content:center;font-size:.75rem;color:var(--soft);margin-bottom:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:4px}
+/* connections */
+.cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cs{grid-column:1/-1;padding:10px 12px;color:var(--on);text-align:center}
+.cs b{display:block;font-size:.85rem;text-transform:uppercase;letter-spacing:.03em}
+.cs span{font-size:.78rem;display:block;line-height:1.35;margin-top:2px}
+.ct{min-height:62px;display:grid;place-items:center;text-align:center;padding:4px;font:600 clamp(.62rem,2.7vw,.8rem)/1.15 var(--font);background:var(--tile);color:var(--ink);border:2px solid var(--tile);cursor:pointer;overflow-wrap:normal;text-transform:uppercase;letter-spacing:-.02em}
+.ct.l1{font-size:.58rem}.ct.l2{font-size:.52rem}.ct.l3{font-size:.46rem}
+.ct[aria-pressed=true]{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.lives{display:flex;gap:6px;justify-content:center;align-items:center;font-size:.85rem;color:var(--soft);margin:8px 0}
+.lives i{width:12px;height:12px;border-radius:50%;background:var(--coral)}.lives i.x{background:var(--line)}
+.shake{animation:sh .25s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+/* strands */
+.thm{background:var(--panel);border:2px solid var(--line);padding:10px 14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.9rem;margin-bottom:8px}
+.cur{height:2.2rem;font:800 1.35rem/2.2rem var(--font);text-align:center;letter-spacing:.06em}
+svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--panel);border:2px solid var(--line)}
+.c circle{fill:var(--tile)}
+.c text{fill:var(--ink);font:800 .4px var(--font);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.c.pick circle{fill:var(--ink)}.c.pick text{fill:var(--on)}
+.c.f circle{fill:var(--coral)}.c.f text{fill:var(--on)}
+.c.g circle{fill:var(--gold)}.c.g text{fill:var(--on)}
+.c.h circle{stroke:var(--gold);stroke-width:.07;stroke-dasharray:.14 .1}
+.ln{fill:none;stroke-width:.14;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.defs{display:grid;gap:8px;margin-top:8px}
+.def{background:var(--panel);border:2px solid var(--line);padding:10px 14px;font-size:.85rem}
+.def b{color:var(--coral)}.def.s{border-color:var(--gold)}.def.s b{color:var(--gold)}
+[hidden]{display:none!important}
+</style>
+<main>
+<h1>Psych <span>393</span> Games</h1>
+<p class="sub">Three puzzles on leadership qualities for Psych 393.</p>
+<div role="tablist" aria-label="Games">
+<button role="tab" id="t-wordle" aria-selected="true" aria-controls="p-wordle">Wordle</button>
+<button role="tab" id="t-connections" aria-selected="false" aria-controls="p-connections">Connections</button>
+<button role="tab" id="t-strands" aria-selected="false" aria-controls="p-strands">Strands</button>
+</div>
+
+<section id="p-wordle" role="tabpanel" aria-labelledby="t-wordle">
+<div class="how"><b>How to play.</b> Guess the 5-letter word in 6 tries. Any 5 letters are accepted. Colors show how close each guess is.</div>
+<div class="legend"><span><i style="background:var(--coral)"></i>Right spot</span><span><i style="background:var(--gold)"></i>In the word</span><span><i style="background:var(--tile)"></i>Not in it</span></div>
+<div class="wg" id="wg"></div>
+<p class="msg" id="wm" aria-live="polite"></p>
+<div class="kb" id="kb"></div>
+<div class="row"><button class="btn" id="wclue">Show clue</button><button class="btn" id="wnew" hidden>Play again</button></div>
+<div class="result" id="wres" hidden></div>
+</section>
+
+<section id="p-connections" role="tabpanel" aria-labelledby="t-connections" hidden>
+<div class="how"><b>How to play.</b> Find four groups of four items that share a link. Select four tiles, then submit. You can miss 4 times. Watch for tiles that fit more than one group.</div>
+<div class="cg" id="cg"></div>
+<div class="lives" id="lives" aria-live="polite"></div>
+<p class="msg" id="cm" aria-live="polite"></p>
+<div class="row"><button class="btn" id="csh">Shuffle</button><button class="btn" id="ccl">Deselect all</button><button class="btn go" id="csb" disabled>Submit</button></div>
+</section>
+
+<section id="p-strands" role="tabpanel" aria-labelledby="t-strands" hidden>
+<div class="how"><b>How to play.</b> Drag across touching letters, diagonals included, to spell theme words. Every letter is used once. One word, the spangram, runs from one edge to the opposite edge.</div>
+<div class="thm"><span><b>Theme:</b> what makes a leader</span><span id="scnt">0 of 7 found</span></div>
+<div class="cur" id="scur" aria-live="polite"></div>
+<svg id="bd" viewBox="0 0 6 8" role="application" aria-label="Letter grid"></svg>
+<div class="row"><button class="btn" id="sclr">Clear</button><button class="btn" id="shint">Hint</button></div>
+<p class="msg" id="smsg">Tap a letter, tap its neighbors, then tap the last letter again to submit. Or drag.</p>
+<div class="defs" id="sdefs"></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+/* tabs */
+const TABS=["wordle","connections","strands"];
+function tab(n){TABS.forEach(t=>{$("t-"+t).setAttribute("aria-selected",t===n);$("p-"+t).hidden=t!==n});try{history.replaceState(null,"","#"+n)}catch(e){}}
+TABS.forEach(t=>$("t-"+t).onclick=()=>tab(t));
+if(TABS.includes(location.hash.slice(1)))tab(location.hash.slice(1));
+
+/* ---------- WORDLE ---------- */
+const ANS="POWER";
+const WEXP="Power is the motive Winter links most strongly to presidential greatness (lecture notes). Achievement, affiliation and power are the three motives scored from leaders' words.";
+let wrow=0,wcol=0,wdone=false,wg=[];const wkey={};
+const wgrid=$("wg");
+for(let r=0;r<6;r++){const d=document.createElement("div");d.className="wr";wg.push([]);for(let c=0;c<5;c++){const t=document.createElement("div");t.className="wt";d.appendChild(t);wg[r].push(t)}wgrid.appendChild(d)}
+const KR=["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"];
+KR.forEach((row,i)=>{const d=document.createElement("div");d.className="kr";
+ if(i===2){const e=document.createElement("button");e.className="k wide";e.textContent="ENTER";e.onclick=()=>wkeyin("ENTER");d.appendChild(e)}
+ [...row].forEach(ch=>{const b=document.createElement("button");b.className="k";b.textContent=ch;b.onclick=()=>wkeyin(ch);wkey[ch]=b;d.appendChild(b)});
+ if(i===2){const e=document.createElement("button");e.className="k wide";e.textContent="DEL";e.setAttribute("aria-label","Delete");e.onclick=()=>wkeyin("DEL");d.appendChild(e)}
+ $("kb").appendChild(d)});
+function wmsg(t){$("wm").textContent=t}
+function wkeyin(k){if(wdone)return;
+ if(k==="DEL"){if(wcol){wcol--;wg[wrow][wcol].textContent="";wg[wrow][wcol].classList.remove("f")}return}
+ if(k==="ENTER"){if(wcol<5){wmsg("Not enough letters.");return}wsubmit();return}
+ if(wcol<5){const t=wg[wrow][wcol];t.textContent=k;t.classList.add("f");wcol++;wmsg("")}}
+function wsubmit(){const g=wg[wrow].map(t=>t.textContent).join("");
+ const res=Array(5).fill("a"),left={};
+ for(let i=0;i<5;i++){if(g[i]===ANS[i])res[i]="c";else left[ANS[i]]=(left[ANS[i]]||0)+1}
+ for(let i=0;i<5;i++){if(res[i]!=="c"&&left[g[i]]>0){res[i]="p";left[g[i]]--}}
+ res.forEach((s,i)=>{const t=wg[wrow][i];t.classList.remove("f");t.classList.add(s);
+  const k=wkey[g[i]],cur=k.dataset.s||"";const rank={a:1,p:2,c:3};if((rank[s])>(rank[cur]||0)){k.dataset.s=s;k.classList.remove("a","p","c");k.classList.add(s)}});
+ if(g===ANS){wfinish(true);return}
+ wrow++;wcol=0;if(wrow===6)wfinish(false);else wmsg(["","Nice start.","Keep going.","Halfway there.","Two left.","Last guess."][wrow]||"")}
+function wfinish(win){wdone=true;wmsg(win?"Solved in "+(wrow+1)+" "+(wrow?"tries":"try")+".":"The word was "+ANS+".");
+ $("wres").hidden=false;$("wres").innerHTML="<b>"+ANS+"</b><p></p>";$("wres").querySelector("p").textContent=WEXP;$("wnew").hidden=false;$("wclue").hidden=true}
+addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||$("p-wordle").hidden)return;
+ if(e.key==="Enter")wkeyin("ENTER");else if(e.key==="Backspace")wkeyin("DEL");else if(/^[a-zA-Z]$/.test(e.key))wkeyin(e.key.toUpperCase())});
+$("wclue").onclick=()=>{wmsg("Clue: the motive linked most to presidential greatness.")};
+$("wnew").onclick=()=>{wrow=0;wcol=0;wdone=false;wg.forEach(r=>r.forEach(t=>{t.textContent="";t.className="wt"}));
+ for(const k in wkey){wkey[k].className="k";delete wkey[k].dataset.s}wmsg("");$("wres").hidden=true;$("wnew").hidden=true;$("wclue").hidden=false};
+
+/* ---------- CONNECTIONS ---------- */
+const GROUPS=[
+ {n:"Preston's types of president",c:"var(--yel)",w:["MAGISTRATE","DIRECTOR","DELEGATOR","ADMINISTRATOR"],e:"Preston's typology from lecture: magistrate (Eisenhower), director (LBJ), delegator (Reagan, Bush), administrator (Obama, Clinton)."},
+ {n:"Scored from a leader's words",c:"var(--grn)",w:["ACHIEVEMENT","AFFILIATION","POWER","INTEGRATIVE COMPLEXITY"],e:"Winter (2003): motive imagery (achievement, affiliation, power) and integrative complexity can be scored from speeches and statements."},
+ {n:"Active-positive presidents",c:"var(--blu)",w:["FDR","TEDDY","JFK","OBAMA"],e:"Barber's energetic lovers of politics, per the lecture list. Other examples there: Clinton and Bush."},
+ {n:"Leadership approaches",c:"var(--pur)",w:["GREAT PERSON","ZEITGEIST","CONTINGENCY","TRANSFORMATIONAL"],e:"Lecture 19: Great Person theory focuses on the person, zeitgeist theory on the times, contingency theory on which style fits the situation, and transformational leadership on changing people's lives."}];
+const lookup={};GROUPS.forEach((g,i)=>g.w.forEach(w=>lookup[w]=i));
+let order=Object.keys(lookup),sel=[],solved=[],miss=0,cdone=false;
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+shuffle(order);
+function cmsg(t){$("cm").textContent=t}
+function cdraw(){const g=$("cg");g.innerHTML="";
+ solved.forEach(i=>{const d=document.createElement("div");d.className="cs";d.style.background=GROUPS[i].c;d.innerHTML="<b></b><span></span>";
+  d.querySelector("b").textContent=GROUPS[i].n+": "+GROUPS[i].w.join(", ");d.querySelector("span").textContent=GROUPS[i].e;g.appendChild(d)});
+ order.filter(w=>!solved.includes(lookup[w])).forEach(w=>{const b=document.createElement("button");b.className="ct"+(w.length>=15?" l3":w.length>=12?" l2":w.length>=10?" l1":"");b.textContent=w;b.setAttribute("aria-pressed",sel.includes(w));
+  b.onclick=()=>{if(cdone)return;if(sel.includes(w))sel=sel.filter(x=>x!==w);else if(sel.length<4)sel.push(w);cdraw()};g.appendChild(b)});
+ $("csb").disabled=sel.length!==4||cdone;
+ $("lives").innerHTML="Mistakes left: "+[0,1,2,3].map(i=>'<i class="'+(i<4-miss?"":"x")+'"></i>').join("")}
+$("csh").onclick=()=>{shuffle(order);cdraw()};
+$("ccl").onclick=()=>{sel=[];cdraw()};
+$("csb").onclick=()=>{const gs=sel.map(w=>lookup[w]);const cnt={};gs.forEach(x=>cnt[x]=(cnt[x]||0)+1);const best=Math.max(...Object.values(cnt));
+ if(best===4){solved.push(gs[0]);sel=[];cmsg(solved.length===4?"Solved with "+miss+" mistake"+(miss===1?"":"s")+".":"Group found.");if(solved.length===4)cdone=true}
+ else{miss++;cmsg(best===3?"One away.":"Not a group.");$("cg").classList.remove("shake");void $("cg").offsetWidth;$("cg").classList.add("shake");
+  if(miss===4){cdone=true;GROUPS.forEach((g,i)=>{if(!solved.includes(i))solved.push(i)});sel=[];cmsg("Out of mistakes. Here are the groups.")}}
+ cdraw()};
+cdraw();
+
+/* ---------- STRANDS ---------- */
+const P={"grid": ["SVIPIA", "ASEOTR", "TPRWTA", "CIEEDE", "SAVELP", "OEVREO", "MTISVS", "PIHITI"], "words": [{"w": "POSITIVE", "p": [[4, 5], [5, 5], [6, 5], [7, 5], [7, 4], [7, 3], [6, 4], [5, 4]], "span": false}, {"w": "LEADERSHIP", "p": [[4, 4], [3, 5], [2, 5], [3, 4], [4, 3], [5, 3], [6, 3], [7, 2], [7, 1], [7, 0]], "span": true}, {"w": "MOTIVES", "p": [[6, 0], [5, 0], [6, 1], [6, 2], [5, 2], [5, 1], [4, 0]], "span": false}, {"w": "ACTIVE", "p": [[4, 1], [3, 0], [2, 0], [3, 1], [4, 2], [3, 3]], "span": false}, {"w": "TRAIT", "p": [[2, 4], [1, 5], [0, 5], [0, 4], [1, 4]], "span": false}, {"w": "POWER", "p": [[0, 3], [1, 3], [2, 3], [3, 2], [2, 2]], "span": false}, {"w": "PASSIVE", "p": [[2, 1], [1, 0], [0, 0], [1, 1], [0, 2], [0, 1], [1, 2]], "span": false}]};
+const DEF={
+LEADERSHIP:["Leadership (spangram)","The unit's topic: how a leader's personality, motives and situation shape what they do."],
+POWER:["Power","One of Winter's three motives. In the lecture notes, power was the best predictor of presidential greatness."],
+TRAIT:["Trait","A stable style difference, such as extraversion or conscientiousness. Winter groups traits with motives and cognitions as the basics of personality."],
+MOTIVES:["Motives","Goals that give behavior direction. Winter scores achievement, affiliation and power motives from leaders' speeches."],
+ACTIVE:["Active","Barber's first dimension: how much energy a president puts into the job."],
+PASSIVE:["Passive","The low-energy end of Barber's activity dimension. Coolidge and Eisenhower are his examples."],
+POSITIVE:["Positive","Barber's second dimension: whether a president enjoys the job. Combined with active, it describes FDR and JFK."]};
+const NS="http://www.w3.org/2000/svg",bd=$("bd");
+const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const cells={};const lines=mk("g",{});bd.appendChild(lines);
+P.grid.forEach((row,r)=>[...row].forEach((ch,c)=>{const g=mk("g",{class:"c"});g.dataset.r=r;g.dataset.c=c;
+ g.appendChild(mk("circle",{cx:c+.5,cy:r+.5,r:.4}));const t=mk("text",{x:c+.5,y:r+.5});t.textContent=ch;g.appendChild(t);bd.appendChild(g);cells[r+","+c]=g}));
+let path=[],found=new Set(),down=false,hints=0;
+const key=(r,c)=>r+","+c,word=()=>path.map(([r,c])=>P.grid[r][c]).join("");
+const adj=(a,b)=>Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]))===1;
+const done=p=>{const k=cells[key(...p)];return k.classList.contains("f")||k.classList.contains("g")};
+function paint(){for(const k in cells)cells[k].classList.remove("pick");path.forEach(([r,c])=>cells[key(r,c)].classList.add("pick"));$("scur").textContent=word()}
+function at(e){const el=document.elementFromPoint(e.clientX,e.clientY);const g=el&&el.closest&&el.closest(".c");return g?[+g.dataset.r,+g.dataset.c]:null}
+function add(p){if(!p||done(p))return;const i=path.findIndex(q=>q[0]===p[0]&&q[1]===p[1]);
+ if(i>=0&&i===path.length-2)path.pop();else if(i<0&&(!path.length||adj(path[path.length-1],p)))path.push(p);paint()}
+bd.addEventListener("pointerdown",e=>{const p=at(e);if(!p||done(p))return;down=true;bd.setPointerCapture(e.pointerId);
+ const last=path[path.length-1];
+ if(path.length&&last[0]===p[0]&&last[1]===p[1]){down=false;submit();return}
+ if(path.length&&!adj(last,p)&&path.findIndex(q=>q[0]===p[0]&&q[1]===p[1])<0)path=[];
+ add(p)});
+bd.addEventListener("pointermove",e=>{if(down)add(at(e))});
+bd.addEventListener("pointerup",()=>{if(!down)return;down=false;if(path.length>1)submit()});
+function say(t){$("smsg").textContent=t}
+function clear(){path=[];paint()}
+function submit(){const w=word();const hit=P.words.find(x=>x.w===w&&!found.has(x.w));
+ if(hit){reveal(hit);clear();say(hit.span?"Spangram found.":"Theme word found.")}
+ else{say(w.length<4?"Words need at least 4 letters.":P.words.some(x=>x.w===w)?"You already found that one.":"Not a theme word. Try again.");
+  bd.classList.remove("shake");void bd.offsetWidth;bd.classList.add("shake");clear()}}
+function reveal(x){found.add(x.w);
+ x.p.forEach(([r,c])=>{const g=cells[key(r,c)];g.classList.remove("h");g.classList.add(x.span?"g":"f")});
+ lines.appendChild(mk("polyline",{class:"ln",stroke:x.span?"var(--gold)":"var(--coral)",points:x.p.map(([r,c])=>(c+.5)+","+(r+.5)).join(" ")}));
+ const d=document.createElement("div");d.className="def"+(x.span?" s":"");d.innerHTML="<b></b><p></p>";
+ d.querySelector("b").textContent=DEF[x.w][0];d.querySelector("p").textContent=DEF[x.w][1];$("sdefs").prepend(d);
+ $("scnt").textContent=found.size+" of "+P.words.length+" found";
+ if(found.size===P.words.length)say("Solved with "+hints+" hint"+(hints===1?"":"s")+".")}
+$("sclr").onclick=()=>{clear();say("")};
+$("shint").onclick=()=>{const x=P.words.filter(w=>!w.span&&!found.has(w.w))[0]||P.words.find(w=>!found.has(w.w));
+ if(!x){say("Nothing left to find.");return}hints++;x.p.forEach(([r,c])=>cells[key(r,c)].classList.add("h"));say("The dashed letters belong to one theme word.")};
+</script>
+
+</body></html>
